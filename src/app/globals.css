@@ -1,26 +1,37 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-kapruka-50: #fef7ee;
+  --color-kapruka-100: #fdedd3;
+  --color-kapruka-200: #f9d7a5;
+  --color-kapruka-300: #f5ba6d;
+  --color-kapruka-400: #f09333;
+  --color-kapruka-500: #ec7a13;
+  --color-kapruka-600: #dd600b;
+  --color-kapruka-700: #b7470c;
+  --color-kapruka-800: #92380f;
+  --color-kapruka-900: #762f10;
+  --color-kapruka-950: #401606;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: theme("colors.amber.200") transparent;
+  }
+
+  body {
+    @apply bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 text-gray-900 antialiased;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
